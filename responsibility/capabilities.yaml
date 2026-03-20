@@ -1,0 +1,8 @@
+domain: workspace
+capabilities:
+  - key: workspaces.create
+    description: create workspace
+  - key: workspaces.read
+    description: get workspace detail
+  - key: workspaces.list
+    description: list workspaces

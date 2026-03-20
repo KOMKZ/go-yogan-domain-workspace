@@ -1,0 +1,12 @@
+domain: workspace
+api_map:
+  - endpoint: POST /api/workspaces
+    capability: workspaces.create
+    invariants:
+      - workspaces.workspace_code.unique
+  - endpoint: GET /api/workspaces/{id}
+    capability: workspaces.read
+    invariants: []
+  - endpoint: GET /api/workspaces
+    capability: workspaces.list
+    invariants: []

@@ -1,0 +1,10 @@
+domain: workspace
+ui_map:
+  - page_key: workspaces.list
+    route: /workspaces
+    capabilities:
+      - workspaces.list
+  - page_key: workspaces.form
+    route: /workspaces/new
+    capabilities:
+      - workspaces.create

@@ -1,0 +1,8 @@
+domain: workspace
+invariants:
+  - key: workspaces.workspace_code.unique
+    level: hard
+    rule: workspace_code must be unique
+    enforced_by:
+      - db.unique_index.uk_workspaces_workspace_code
+      - service.register

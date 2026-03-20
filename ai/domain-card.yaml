@@ -1,0 +1,19 @@
+domain: workspace
+module: github.com/KOMKZ/go-yogan-domain-workspace
+entrypoints:
+  model: model/workspace.go
+  repository: repository/workspace_repository.go
+  service: service/workspace_service.go
+  provider: provider/do/workspace_service_provider.go
+contracts:
+  openapi: contract/openapi.yaml
+  ui_manifest: contract/ui-manifest.yaml
+responsibility:
+  boundary: responsibility/boundary.md
+  capabilities: responsibility/capabilities.yaml
+  invariants: responsibility/invariants.yaml
+  api_map: responsibility/api-map.yaml
+  ui_map: responsibility/ui-map.yaml
+migrations:
+  directory: migrations
+  initial: migrations/20260320125053_create_workspaces_table.up.sql

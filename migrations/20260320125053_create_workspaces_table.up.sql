@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS workspaces (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  name VARCHAR(128) NOT NULL,
+  path VARCHAR(512) NOT NULL,
+  admin_id BIGINT UNSIGNED NOT NULL,
+  status VARCHAR(16) NOT NULL DEFAULT 'pending',
+  indexed_at DATETIME(3) NULL,
+  chunk_count INT NOT NULL DEFAULT 0,
+  file_count INT NOT NULL DEFAULT 0,
+  total_tokens BIGINT NOT NULL DEFAULT 0,
+  embedding_provider VARCHAR(64) NOT NULL DEFAULT '',
+  vector_store_type VARCHAR(32) NOT NULL DEFAULT 'inmemory',
+  error_message TEXT,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_workspaces_admin_path (admin_id, path),
+  KEY idx_workspaces_admin_id (admin_id),
+  KEY idx_workspaces_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

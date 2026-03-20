@@ -1,0 +1,23 @@
+domain: workspace
+pages:
+  - key: workspaces.list
+    route: /workspaces
+    component: WorkspaceListPage
+  - key: workspaces.form
+    route: /workspaces/new
+    component: WorkspaceFormDrawer
+permissions:
+  - key: workspaces.read
+    description: read workspaces
+  - key: workspaces.write
+    description: write workspaces
+fields:
+  - key: workspace_code
+    type: string
+    required: true
+  - key: name
+    type: string
+    required: true
+  - key: status
+    type: string
+    required: true
