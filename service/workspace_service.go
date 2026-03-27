@@ -20,9 +20,10 @@ func NewWorkspaceService(repo repository.WorkspaceRepository) *WorkspaceService 
 }
 
 type CreateInput struct {
-	Name    string
-	Path    string
-	AdminID uint
+	Name                string
+	Path                string
+	AdminID             uint
+	EmbeddingProviderID *uint
 }
 
 func (s *WorkspaceService) Create(ctx context.Context, in CreateInput) (*model.Workspace, error) {
@@ -40,10 +41,11 @@ func (s *WorkspaceService) Create(ctx context.Context, in CreateInput) (*model.W
 	}
 
 	ws := &model.Workspace{
-		Name:    in.Name,
-		Path:    in.Path,
-		AdminID: in.AdminID,
-		Status:  model.WorkspaceStatusPending,
+		Name:                in.Name,
+		Path:                in.Path,
+		AdminID:             in.AdminID,
+		EmbeddingProviderID: in.EmbeddingProviderID,
+		Status:              model.WorkspaceStatusPending,
 	}
 	if err := s.repo.Create(ctx, ws); err != nil {
 		return nil, err
